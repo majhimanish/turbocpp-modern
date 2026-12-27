@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <!-- Lets the Linux build run without the ICU library installed. -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+</Project>

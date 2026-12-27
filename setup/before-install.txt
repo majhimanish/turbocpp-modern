@@ -1,0 +1,11 @@
+Modern Turbo C++ looks and feels like the original Turbo C++ screen, but works like a normal Windows app.
+
+YOU NEED YOUR OWN COPY OF TURBO C++ 3.0
+
+This app does not include Turbo C++ or any other Borland file. Turbo C++ is copyrighted, and its owner licenses it. To compile programs you need your own licensed copy of Turbo C++ 3.0. The app asks for it the first time you open it.
+
+YOU ALSO NEED DOSBOX-X
+
+DOSBox-X is free and runs the compiler and your programs behind the scenes. If it is not on this computer, the last page of this setup can open its website.
+
+This project is not affiliated with or endorsed by Borland or Embarcadero.

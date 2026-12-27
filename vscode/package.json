@@ -1,0 +1,55 @@
+{
+  "name": "modern-turbo-cpp",
+  "displayName": "Modern Turbo C++",
+  "description": "Compile, run and step through C and C++ programs with your own copy of Turbo C++ 3.0.",
+  "version": "0.1.0",
+  "publisher": "modern-turbo-cpp",
+  "license": "MIT",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages"],
+  "icon": "icon.png",
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:c", "onLanguage:cpp"],
+  "capabilities": { "untrustedWorkspaces": { "supported": "limited", "description": "Programs can be compiled and run only in trusted folders." }, "virtualWorkspaces": false },
+  "contributes": {
+    "commands": [
+      { "command": "mtc.run", "title": "Run with Turbo C++", "category": "Turbo C++", "icon": "$(play)" },
+      { "command": "mtc.stop", "title": "Stop Program", "category": "Turbo C++", "icon": "$(debug-stop)" },
+      { "command": "mtc.compile", "title": "Compile", "category": "Turbo C++" },
+      { "command": "mtc.output", "title": "Show Last Output", "category": "Turbo C++" },
+      { "command": "mtc.build", "title": "Make EXE File", "category": "Turbo C++" },
+      { "command": "mtc.debug", "title": "Step in Original IDE", "category": "Turbo C++" },
+      { "command": "mtc.help", "title": "Help for Word at Cursor", "category": "Turbo C++" },
+      { "command": "mtc.explain", "title": "Explain Error at Cursor", "category": "Turbo C++" },
+      { "command": "mtc.setupFolder", "title": "Set Up This Folder for Turbo C++", "category": "Turbo C++" },
+      { "command": "mtc.import", "title": "Import Turbo C++ 3.0", "category": "Turbo C++" }
+    ],
+    "keybindings": [
+      { "command": "mtc.run", "key": "ctrl+f9", "when": "editorTextFocus && editorLangId =~ /^(c|cpp)$/ && !inDebugMode" },
+      { "command": "mtc.compile", "key": "alt+f9", "when": "editorTextFocus && editorLangId =~ /^(c|cpp)$/ && !inDebugMode" },
+      { "command": "mtc.help", "key": "ctrl+f1", "when": "editorTextFocus && editorLangId =~ /^(c|cpp)$/" }
+    ],
+    "menus": {
+      "editor/title/run": [
+        { "command": "mtc.run", "when": "editorLangId =~ /^(c|cpp)$/ && !mtc.running", "group": "navigation@9" },
+        { "command": "mtc.stop", "when": "editorLangId =~ /^(c|cpp)$/ && mtc.running", "group": "navigation@9" }
+      ],
+      "commandPalette": [{ "command": "mtc.stop", "when": "mtc.running" }]
+    },
+    "configuration": {
+      "title": "Modern Turbo C++",
+      "properties": {
+        "mtc.path": { "type": "string", "default": "", "scope": "machine", "description": "Full path of the mtc tool. Leave empty to find the installed Modern Turbo C++ app." },
+        "mtc.arguments": { "type": "string", "default": "", "scope": "resource", "description": "Arguments given to your program when it runs." },
+        "mtc.memoryModel": { "type": "string", "default": "small", "enum": ["tiny", "small", "medium", "compact", "large", "huge"], "scope": "resource", "description": "Turbo C++ memory model." },
+        "mtc.allWarnings": { "type": "boolean", "default": false, "scope": "resource", "description": "Show every warning Turbo C++ has, not only its usual ones." },
+        "mtc.testStackOverflow": { "type": "boolean", "default": false, "scope": "resource", "description": "Stop the program with a message when its stack overflows." },
+        "mtc.modernNotes": { "type": "boolean", "default": false, "scope": "resource", "description": "Also mark code that a modern C++ compiler would not accept." },
+        "mtc.pauseWhenProgramEnds": { "type": "boolean", "default": false, "scope": "resource", "description": "Keep the program's window open until a key is pressed. Off by default, as in the original." },
+        "mtc.fullSpeed": { "type": "boolean", "default": false, "scope": "resource", "description": "Run programs at full speed instead of a speed typical of early 1990s PCs." },
+        "mtc.checkOnSave": { "type": "boolean", "default": false, "scope": "resource", "description": "Compile with Turbo C++ each time a file is saved. Turned on by 'Set Up This Folder for Turbo C++'." },
+        "mtc.hoverHelp": { "type": "boolean", "default": false, "scope": "resource", "description": "Show Turbo C++ help when hovering over a word. Turned on by 'Set Up This Folder for Turbo C++'." }
+      }
+    }
+  }
+}

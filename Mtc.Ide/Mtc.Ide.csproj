@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>ModernTurboCpp</AssemblyName>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+    <Product>Modern Turbo C++</Product>
+    <AssemblyTitle>Modern Turbo C++</AssemblyTitle>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Desktop" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Themes.Simple" Version="12.2.2" />
+    <ProjectReference Include="../Mtc.Engine/Mtc.Engine.csproj" />
+    <AvaloniaResource Include="icon.ico" />
+  </ItemGroup>
+</Project>

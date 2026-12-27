@@ -2,8 +2,10 @@
 
 A Turbo C++ style editor for modern computers. It looks like the original blue IDE, but it is a
 native app. Behind the scenes it runs the original Turbo C++ 3.0 compiler inside DOSBox-X, so you
-meet the same errors, warnings and pitfalls as in the original. Its sister app, Modern QBasic, does the
+meet the same errors, warnings and pitfalls as in the original. Its sister app, [Modern QBasic](https://github.com/majhimanish/qbx-modern), does the
 same for Microsoft BASIC 7.1.
+
+**[Website](https://majhimanish.github.io/retro-editors/)** · **[Downloads](https://github.com/majhimanish/turbocpp-modern/releases)**
 
 ## You need your own copy of Turbo C++ 3.0
 
